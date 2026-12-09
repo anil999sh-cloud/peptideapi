@@ -1,0 +1,170 @@
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+<div class="col-md-3 left_col">
+  <div class="left_col scroll-view">
+    <div class="navbar nav_title" style="border: 0;"> <a href="dashboard" class="site_title"><!--<i class="fa fa-paw"></i>--> <span>
+     ADMIN
+      </span></a> </div>
+    <div class="clearfix"></div>
+
+    <!-- menu profile quick info -->
+
+    <style>
+      .profile_widget {
+background: linear-gradient(135deg, #1d2b64 0%, #8d0000 100%);
+    border-radius: 0px 0px 25px 25px;
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    box-shadow: 11px 14px 16px -9px;
+    margin-bottom: 18px;
+}
+      .profile_widget .profile_pic_card {
+        position: relative;
+        width: 70px;
+        height: 70px;
+        min-width: 70px;
+        border-radius: 18px;
+        overflow: visible; /* allow status badge positioned outside to be visible */
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        background: #0c0c0c;
+      }
+      /* ensure status badge text is visible and not clipped */
+      .profile_widget .status_badge {
+        z-index: 5;
+        box-sizing: border-box;
+        white-space: nowrap;
+      }
+      .profile_widget .profile_pic_card .profile_img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+      .profile_widget .status_badge {
+        
+        bottom: -6px;
+        right: -6px;
+        background: #28a745;
+        color: #fff;
+        font-size: 11px;
+        padding: 5px 8px;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .profile_widget .profile_info span {
+        display: block;
+        color: rgba(255, 255, 255, 0.88);
+        font-size: 12px;
+        letter-spacing: 0.03em;
+      }
+      .profile_widget .profile_info h2 {
+        margin: 6px 0 0;
+        color: #ffffff;
+        font-size: 1.45rem;
+        font-weight: 700;
+      }
+      .profile_widget .profile_info p {
+        margin: 8px 0 0;
+        color: rgba(255, 255, 255, 0.9);
+        font-size: 0.95rem;
+      }
+      .main_menu_side .nav.side-menu li a {
+        color: #fcfcfc;
+        transition: all 0.22s ease;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .main_menu_side .nav.side-menu li a i {
+        width: 22px;
+        text-align: center;
+        transition: transform 0.22s ease, color 0.22s ease;
+      }
+      .main_menu_side .nav.side-menu li a:hover,
+      .main_menu_side .nav.side-menu li.active > a {
+        color: #8d0000;
+        background: rgba(0, 69, 141, 0.08);
+      }
+      .main_menu_side .nav.side-menu li a:hover i,
+      .main_menu_side .nav.side-menu li.active > a i {
+        transform: translateX(-3px) scale(1.05);
+        color: #8d0000;
+      }
+      .main_menu_side .nav.side-menu li a .fa-chevron-down {
+        margin-left: auto;
+        transition: transform 0.22s ease;
+      }
+      .main_menu_side .nav.side-menu li.active > a .fa-chevron-down,
+      .main_menu_side .nav.side-menu li a:hover .fa-chevron-down {
+        transform: rotate(180deg);
+      }
+      .main_menu_side .nav.child_menu li a {
+        transition: color 0.22s ease;
+      }
+      .main_menu_side .nav.child_menu li a:hover {
+        color: #00458d;
+      }
+    </style>
+
+    <div class="profile">
+      <div class="profile_widget">
+        <div class="profile_pic_card">
+          <img src="/adminjs/images/adminlogo.png" alt="Admin Avatar" class="img-circle profile_img">
+          <div class="status_badge"><i class="fas fa-check"></i> Online</div>
+        </div>
+        <div class="profile_info">
+          <span>Welcome back,</span>
+          <h2>Admin</h2>
+          <p>Access your dashboard and quick links.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- /menu profile quick info -->
+
+    <br />
+
+    <!-- sidebar menu -->
+
+    <div id="sidebar-menu" class="main_menu_side hidden-print main_menu">
+      <div class="menu_section">
+        
+        <ul class="nav side-menu">
+          <li><a href="/admin/dashboard"><i class="fa fa-calendar"></i> Dashboard </a> </li>
+
+          <li><a><i class="fa fa-file"></i> Page <span class="fa fa-chevron-down"></span></a>
+            <ul class="nav child_menu">
+              <li><a href="/admin/page/list">Page List</a></li>
+			   <li><a href="/admin/page/add">Add New</a></li>
+            </ul>
+          </li>
+ 
+		   
+       
+ <li><a><i class="fa fa-shopping-cart"></i>Orders <span class="fa fa-chevron-down"></span></a>
+            <ul class="nav child_menu">
+              <li><a href="order/list">Product Orders List</a></li>
+            </ul>
+          </li>
+          <li><a><i class="fa fa-question"></i> FAQ <span class="fa fa-chevron-down"></span></a>
+            <ul class="nav child_menu">
+              <li><a href="faq/faq-list">FAQ List</a></li>
+              <li><a href="faq/add-faq">Add New</a></li>
+            </ul>
+          </li>
+
+          <li><a href="/booking/enquiry-list"><i class="fa fa-question-circle"></i> Enquiry </a> </li>
+
+          <li><a href="/settings"><i class="fa fa-gears"></i> Settings</a> </li>
+        </ul>
+      </div>
+    </div>
+
+   
+
+  </div>
+</div>

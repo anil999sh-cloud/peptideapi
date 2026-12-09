@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Order Details</title>
+</head>
+<body style="margin:0; padding:0; background:#f4f4f4; font-family:Arial,sans-serif;">
+    <table width="100%" border="0" cellspacing="11" cellpadding="11"
+        style="background:#f4f4f4; padding:30px 0;">
+        <tr>
+            <td align="center">
+                <table width="700" border="0" cellspacing="11" cellpadding="11"
+                    style="background:#ffffff; border-radius:8px; overflow:hidden;">
+                    <!-- Header -->
+                    <tr>
+                        <td style="background:#111111; padding:25px;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="0">
+                                <tr>
+                                    <td width="100" align="left" valign="middle">
+                                        <img src="<%= FRONT_URL %>/assets/frontend/images/logo.png"
+
+                                            width="100"
+                                            style="width:100px; height:auto; display:block;">
+                                    </td>
+                                    <td align="center" valign="middle">
+                                        <p style="margin:0 0 8px; color:#ffffff; font-size:18px;">
+                                            Australian Peptide Science
+                                        </p>
+                                        <h1 style="margin:0; color:#ffffff; font-size:22px;">
+                                            ORDER DETAILS
+                                        </h1>
+                                    </td>
+                                    <td width="100">&nbsp;</td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- Intro -->
+                    <tr>
+                        <td style="padding:4px 35px 20px 35px;">
+                        </td>
+                    </tr>
+                    <!-- Order Information -->
+                    <tr>
+                        <td style="padding:0 35px 25px 35px;font-size:14px; color:#222222;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="10"
+                                style="border:1px solid #dddddd; border-collapse:collapse;">
+                                <tr>
+                                    <td width="35%"
+                                        style="border-top:1px solid #dddddd; font-weight:bold; font-size:14px; padding:9px;">
+                                        Order ID
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                        <%= orderRow.order_id %>
+                                    </td>
+                                </tr>
+
+
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd;font-size:14px; font-weight:bold; padding:9px;">
+                                        Total Amount
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                        $<%= orderRow.amount %>
+                                    </td>
+                                </tr>
+                                  <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold; font-size:14px; padding:9px;">
+                                        Account Details
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                      <% if (orderRow.payment_method == 'payid') { %>
+                                            <%= settingRow.pay_id %>
+                                        <% } %>
+                                          <% if (orderRow.payment_method == 'bsb') { %>
+                                            BSB: <%= settingRow.bsb %> </br>
+                                             Account Number: <%= settingRow.account_number %> </br>
+                                              Account Name: <%= settingRow.account_name %>
+                                        <% } %>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                     <tr>
+                        <td style="padding:0 35px 25px 35px;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="10"
+                                style="border:1px solid #dddddd; border-collapse:collapse;">
+                                <tr style="background:#f9f9f9;">
+                                    <td colspan="2"
+                                        style="font-size:20px; font-weight:bold; color:#222222;font-size:14px; padding:9px;">
+                                        Researcher Details
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="35%"
+                                        style="border-top:1px solid #dddddd; font-weight:bold; font-size:14px; padding:9px;">
+                                        Name
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                        <%= orderRow.name %>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold; font-size:14px; padding:9px;">
+                                        Email
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                        <%= orderRow.email %>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold; font-size:14px; padding:9px;">
+                                       Institution or organisation
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                        <%= orderRow.institution %>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold; font-size:14px; padding:9px;">
+                                        Your role
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd; font-size:14px; padding:9px;">
+                                        <%= orderRow.role %>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+                    <!-- Customer Details -->
+                    <tr>
+                        <td style="padding:0 35px 25px 35px;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="10"
+                                style="border:1px solid #dddddd; border-collapse:collapse;">
+                                <tr style="background:#f9f9f9;">
+                                    <td colspan="2"
+                                        style="font-size:20px; font-weight:bold; color:#222222;font-size:14px; padding:9px;">
+                                      SHIPPING INFORMATION
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td width="35%"
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                      Phone Number
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= orderRow.phone %>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                        Address
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= orderRow.address %>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                        Apartment
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= orderRow.apartment %>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                        Suburb
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= orderRow.suburb %>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                        State
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= orderRow.state %>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                        Postcode
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= orderRow.postcode %>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td
+                                        style="border-top:1px solid #dddddd; font-weight:bold;font-size:14px; padding:9px;">
+                                        Booking Date
+                                    </td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                        <%= new Date(orderRow.insert_date).toLocaleDateString("en-GB").replace(/\//g, "-") %>
+                                    </td>
+                                </tr>
+
+                            </table>
+                        </td>
+                    </tr>
+
+
+
+                     <!-- CART Details -->
+                    <tr>
+                        <td style="padding:0 35px 25px 35px;">
+                            <table width="100%" border="0" cellspacing="0" cellpadding="10"
+                                style="border:1px solid #dddddd; border-collapse:collapse;">
+                                <tr style="background:#f9f9f9;">
+                                    <td colspan="4"
+                                        style="font-size:20px; font-weight:bold; color:#222222;font-size:14px; padding:9px;">
+                                     BOOKING COMPOUNDS LIST
+                                    </td>
+                                </tr>
+                                <tr style="background:#f9f9f9;">
+                                    <td style="font-weight:bold;font-size:14px; padding:9px;">Compound</td>
+                                    <td style="font-weight:bold;font-size:14px; padding:9px;">Quantity</td>
+                                    <td style="font-weight:bold;font-size:14px; padding:9px;">Unit Price</td>
+                                    <td style="font-weight:bold;font-size:14px; padding:9px;">Total</td>
+                                </tr>
+                                <% var cartTotal = 0; %>
+                                <% if (cartList && cartList.length > 0) { %>
+                                    <% cartList.forEach(function(item) {
+                                        var quantity = Number(item.quantity || 0);
+                                        var unitPrice = Number(item.amount || 0);
+                                        var lineTotal = Number(item.total_price);
+                                        cartTotal += lineTotal;
+                                    %>
+                                        <tr>
+                                            <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">
+                                                <% if (item.product_img) { %>
+                                                   <img
+            src="<%= UPLOAD_URL %>product/<%= item.product_img %>"
+            alt="<%= item.product_name %>"
+            width="40"
+            style="width:40px; height:auto; display:block;"
+        />
+                                                <% } %>
+                                                <strong>
+                                                    <% if (item.product_url) { %><a href="/compound-details/<%= item.product_url %>" style="color:#222222; text-decoration:none;"><% } %>
+                                                    <%= item.product_name || 'Compound' %><% if (item.pro_size) { %> <%= item.pro_size %><%= item.size_label %><% } %>
+                                                    <% if (item.product_url) { %></a><% } %>
+                                                </strong>
+                                                <% if (Number(item.discount || 0) > 0) { %>
+                                                    <p style="color:#1769aa; margin:8px 0 0;">Offer: <%= item.discount %>% off</p>
+                                                <% } %>
+                                            </td>
+                                            <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;"><%= quantity %></td>
+                                            <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">$<%= unitPrice.toFixed(2) %> each</td>
+                                            <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">$<%= lineTotal.toFixed(2) %></td>
+                                        </tr>
+                                    <% }); %>
+                                <% } else { %>
+                                    <tr>
+                                        <td colspan="4" style="border-top:1px solid #dddddd;font-size:14px; padding:9px;">No compounds in this booking.</td>
+                                    </tr>
+                                <% } %>
+                                <% var shippingCharge = Number(orderRow.shiping_chrg || 0); %>
+                                <tr>
+                                    <td colspan="3" style="border-top:1px solid #dddddd;font-size:14px; padding:9px; text-align:right; font-weight:bold;">Subtotal</td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px; font-weight:bold;">$<%= orderRow.sub_total %></td>
+                                </tr>
+                                 <% if (orderRow.off_amount > 0) { %>
+                                    <tr>
+                                        <td colspan="3" style="border-top:1px solid #dddddd;font-size:14px; padding:9px; text-align:right; font-weight:bold;">Coupon Discount</td>
+                                        <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px; font-weight:bold;">-$<%= orderRow.off_amount %></td>
+                                    </tr>
+                                <% } %>
+                                <% if (shippingCharge > 0) { %>
+                                    <tr>
+                                        <td colspan="3" style="border-top:1px solid #dddddd;font-size:14px; padding:9px; text-align:right; font-weight:bold;">Shipping Charge</td>
+                                        <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px; font-weight:bold;">$<%= shippingCharge.toFixed(2) %></td>
+                                    </tr>
+                                <% } %>
+
+                                <tr>
+                                    <td colspan="3" style="border-top:1px solid #dddddd;font-size:14px; padding:9px; text-align:right; font-weight:bold;">Total Amount</td>
+                                    <td style="border-top:1px solid #dddddd;font-size:14px; padding:9px; font-weight:bold;">$<%= orderRow.amount %></td>
+                                </tr>
+ <tr>
+
+                                    <td colspan="4" style="border-top:1px solid #dddddd;font-size:14px; padding:9px;background:#111111;; text-align:center;">
+                                       <a href="<%= FRONT_URL %>/order/<%= orderRow.order_id %>" target="_blank" style="color:#fff; padding:5px; text-decoration:none;">VIEW ORDER</a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                </table>
+            </td>
+        </tr>
+    </table>
+</body>
+</html>

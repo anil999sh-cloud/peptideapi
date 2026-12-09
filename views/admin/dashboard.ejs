@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+<!-- Meta, title, CSS, favicons, etc. -->
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>
+Dashboard
+</title>
+<%- include('common/headerjs') %>
+</head>
+<body class="nav-md">
+<div class="container body">
+  <div class="main_container">
+<%- include('common/leftpanel') %>
+    <!-- top navigation -->
+     <%- include('common/header') %>
+    <!-- /top navigation --> 
+    <!-- page content -->
+    <div class="right_col" role="main"> 
+      <!-- top tiles --> 
+      <!-- /top tiles -->
+      <div class="row"> 
+      <style>
+#calendar {
+  max-width: 1074px;
+  margin: 0 auto;
+}
+.fc-time{
+  display:none;
+}
+.fc-title{ color:#fff; 
+margin-left: 4px;
+}
+</style>
+<div id='calendar'></div>
+      </div>
+    </div>
+    <!-- /page content --> 
+    <!-- footer content -->
+    <%- include('common/footer') %>
+    <!-- /footer content --> 
+  </div>
+</div>
+<%- include('common/footerjs') %>
+<link href="/adminjs/fullcalendar/fullcalendar.css" rel="stylesheet" />
+<link href="/adminjs/fullcalendar/fullcalendar.print.min.css" rel="stylesheet" media="print" />
+<script src="/adminjs/fullcalendar/lib/moment.min.js"></script>
+<script src="/fullcalendar/lib/jquery.min.js"></script>
+<script src="/adminjs/fullcalendar/fullcalendar.min.js"></script>
+<script>
+  $(document).ready(function() {  
+    // Initialize FullCalendar. Ensure fullcalendar JS/CSS are included in common/headerjs or common/footerjs
+    $('#calendar').fullCalendar({
+      header: {
+        left: 'prev,next today',
+        center: 'title',
+        right: 'month,basicWeek,basicDay'
+      },
+      defaultView: 'month',
+      firstDay: 1,
+      eventOrder: 'ASC',
+      navLinks: false,
+      editable: false,
+      eventLimit: true,
+      height: 'auto',
+      // set current date explicitly to avoid timezone issues
+      defaultDate: moment().format('YYYY-MM-DD'),
+      events: [],
+      eventRender: function(event, element) {
+        // preserve default structure but append custom content class
+        element.find('.fc-content').children().first().after('<div class="lesson_cal">' + event.title + '</div>');
+      }
+    });
+    // force a render in case container was hidden during initialization
+    $('#calendar').fullCalendar('render');
+  });
+</script>
+<!--------------------END BOOKING------------------------->
+<style>
+.lesson_cal{
+	height: auto;
+	border-radius: 5px;
+  padding: 5px;
+}
+.lesn_booking{
+	 background: brown; 
+	padding: 3px 5px;
+	border-radius: 5px;
+}
+.lesn_unavailable{
+	 background: gray; 
+	padding: 2px 12px;
+	border-radius: 5px;
+}
+</style>
+</body>
+</html>

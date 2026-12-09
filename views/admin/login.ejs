@@ -1,0 +1,147 @@
+ 
+<!DOCTYPE html>
+<html lang="en" style="height:100%;">
+  <head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    <!-- Meta, title, CSS, favicons, etc. -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <title>Admin Login</title>
+	<link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+    <!-- Bootstrap -->
+    <link href="/adminjs/vendors/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome -->
+    <link href="/adminjs/vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+
+    <!-- Custom Theme Style -->
+    <link href="/adminjs/build/css/custom.min.css" rel="stylesheet">
+    <style>
+      body.login {
+       background: linear-gradient(135deg, #023a83 0%, #09295a 100%);
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .login_wrapper {
+        width: 380px;
+        max-width: 92%;
+        position: relative;
+        border-radius: 24px;
+        overflow: hidden;
+        box-shadow: 0 30px 80px rgba(0,0,0,0.27);
+        background: rgba(255,255,255,0.95);
+      }
+      .login_card_header {
+        /* Place image on top so it's visible; gradient underneath as subtle overlay if needed */
+       background: url('/adminjs/images/logo.png') center/85% no-repeat,linear-gradient(135deg, #000 0%, #01040a 100%);
+        background-position: center center, center center;
+        text-align: center;
+        padding: 42px 20px;
+        color: #fff;
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: 0.4px;
+      }
+      .login_form {
+        background: #fff;
+        padding: 30px 28px 34px;
+      }
+      .login_content {
+        padding: 0;
+      }
+      .form-group.has-feedback {
+        margin-bottom: 18px;
+      }
+      .form-control {
+        border-radius: 12px;
+        border: 1px solid #d6e5ff;
+        box-shadow: inset 0 2px 6px rgba(18,110,204,0.08);
+      }
+      .form-control:focus {
+        border-color: #126ECC;
+        box-shadow: 0 0 0 0.2rem rgba(18,110,204,0.18);
+      }
+      .form-control-feedback {
+        color: #126ECC;
+      }
+      .btn-primary.submit {
+        border-radius: 999px;
+        padding: 11px 28px;
+        background: #126ECC;
+        border-color: #126ECC;
+        box-shadow: 0 15px 30px rgba(18,110,204,0.22);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+      }
+      .btn-primary.submit:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 18px 38px rgba(18,110,204,0.28);
+      }
+      .redtxt .alert {
+        margin-bottom: 12px;
+        background: rgba(255,255,255,0.12);
+        border: 1px solid rgba(255,255,255,0.18);
+      }
+    </style>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  </head>
+  
+<script type="text/javascript">
+
+
+function checkForm()
+{
+  if (!kmiHasFormError($("#login_frm_submit"))) {
+          $('#login_frm_submit').submit();
+
+      }
+}
+</script>
+  <body class="login">
+    <div>
+
+
+      <div class="login_wrapper">
+        <div class="login_card_header">
+      
+        </div>
+        <div class="animate form login_form">
+          <section class="login_content">
+            <form method="post" name="f1" id="login_frm_submit" action="">
+           
+              <h1>ADMIN LOGIN</h1>
+              <div class="redtxt" style="margin-bottom:3%;">
+              
+      		</div>
+
+              <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                <input type="text" class="form-control has-feedback-left" placeholder="Username" name="username" id="username" value="" style="margin-bottom:10px;" required />
+                <span class="fa fa-user form-control-feedback left" aria-hidden="true"></span>
+              </div>
+              <div class="col-md-12 col-sm-12 col-xs-12 form-group has-feedback">
+                <input type="password" class="form-control has-feedback-left" placeholder="Password" name="password" id="password" value="" style="margin-bottom:10px;" required />
+                <span class="fa fa-lock form-control-feedback left" aria-hidden="true"></span>
+              </div>
+              <div>
+              <input class="btn btn-primary submit" type="button"  onClick="return checkForm()" id="login_button" value="Log in" style="float:right; background:#126ECC !important; border:1px solid #126ECC;">
+
+              </div>
+
+              <div class="clearfix"></div>
+              <div class="separator">
+                <div class="clearfix"></div>
+                <br />
+
+             
+              </div>
+            </form>
+          </section>
+        </div>
+
+
+      </div>
+    </div>
+  </body>
+</html>
